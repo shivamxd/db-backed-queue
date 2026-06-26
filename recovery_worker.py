@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 
 from app.queue.queue_client import QueueClient
 
@@ -16,7 +17,7 @@ async def recovery_loop():
     try:
         while True:
             stuck_messages = await queue.find_stuck_messages(
-                timeout_seconds=2
+                timeout_seconds=int(os.getenv("RECOVERY_WORKER_TIMEOUT", 360))
             )
 
             if stuck_messages:
