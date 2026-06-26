@@ -4,8 +4,6 @@ import uuid
 from app.queue.queue_client import QueueClient
 from app.queue.queue_models import PriorityType
 
-DATABASE_URL = "postgresql://postgres:admin@localhost:5432/mydb"
-
 NUM_WORKERS = 100
 
 
@@ -54,21 +52,11 @@ async def main():
     print(f"Unique messages   : {len(set(picked_messages))}")
 
     if len(picked_messages) == len(set(picked_messages)):
-        print("✅ No duplicate messages were dequeued.")
+        print("No duplicate messages were dequeued.")
     else:
-        print("❌ Duplicate dequeue detected!")
-
-async def ackk():
-    queue = QueueClient()
-
-    await queue.connect()
-
-    print(await queue.find_stuck_messages(2))
-
-    await queue.close()
+        print("Duplicate dequeue detected!")
 
 
 
 if __name__ == "__main__":
-    # asyncio.run(main())
-    asyncio.run(ackk())
+    asyncio.run(main())
